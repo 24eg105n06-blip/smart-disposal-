@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Disposal System</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Eco<span>Disposal</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-target="home-section">
+                        <span class="icon">🏠</span> Home
+                    </li>
+                    <li class="nav-item" data-target="dashboard-section">
+                        <span class="icon">🗑️</span> Bin Dashboard
+                    </li>
+                    <li class="nav-item" data-target="staff-section">
+                        <span class="icon">👥</span> Staff Management
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- 1. Homepage Section -->
+            <section id="home-section" class="content-section active">
+                <header class="section-header">
+                    <h1>Welcome to Smart Disposal</h1>
+                    <p>Building a cleaner, greener tomorrow with data-driven waste management.</p>
+                </header>
+
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <h3>Total Bins</h3>
+                        <p class="stat-value" id="stat-total-bins">0</p>
+                    </div>
+                    <div class="stat-card critical-stat">
+                        <h3>Critical Bins (>80%)</h3>
+                        <p class="stat-value" id="stat-critical-bins">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Staff</h3>
+                        <p class="stat-value" id="stat-total-staff">0</p>
+                    </div>
+                </div>
+
+                <div class="hero-section">
+                    <div class="hero-text">
+                        <h2>Need-Based Collection</h2>
+                        <p>Our intelligent system tracks bin levels in real-time, assigning collection tasks only when necessary to optimize staff workload and prevent overflow.</p>
+                        <button class="btn-primary" id="btn-go-dashboard">Go to Dashboard</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Bin Monitoring Dashboard Section -->
+            <section id="dashboard-section" class="content-section">
+                <header class="section-header">
+                    <h1>Bin Monitoring Dashboard</h1>
+                    <p>Real-time tracking of waste receptacles across all buildings.</p>
+                </header>
+
+                <div class="dashboard-controls">
+                    <div class="filter-group">
+                        <label for="building-filter">Filter by Building:</label>
+                        <select id="building-filter">
+                            <option value="all">All Buildings</option>
+                            <!-- Dynamic options inserted here -->
+                        </select>
+                    </div>
+                    <button class="btn-secondary" id="btn-refresh">🔄 Refresh Data</button>
+                </div>
+
+                <div class="bin-grid" id="bin-grid">
+                    <!-- Bin cards will be dynamically inserted here via JS -->
+                </div>
+            </section>
+
+            <!-- 3. Staff Management Section -->
+            <section id="staff-section" class="content-section">
+                <header class="section-header">
+                    <h1>Staff Management</h1>
+                    <p>Manage cleaning personnel and view current assignments.</p>
+                </header>
+
+                <div class="staff-container">
+                    <table class="staff-table">
+                        <thead>
+                            <tr>
+                                <th>Staff ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Shift</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-table-body">
+                            <!-- Staff rows dynamically inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
